@@ -11,6 +11,8 @@ class BatchSendEmailReq
     public array $to;
     public string $subject;
     public string $body;
+    /** The plain text version of the message. */
+    public ?string $text = null;
     public array $cc;
     public array $bcc;
     public array $replyTo;
@@ -38,7 +40,7 @@ class BatchSendEmailReq
             'cc' => $this->cc,
             'bcc' => $this->bcc,
             'replyTo' => $this->replyTo,
-        ], $this->attachments ? ['attachments' => array_map(
+        ], $this->text !== null ? ['text' => $this->text] : [], $this->attachments ? ['attachments' => array_map(
             fn (SendAttachment $attachment): array => $attachment->toArray(),
             $this->attachments
         )] : []);

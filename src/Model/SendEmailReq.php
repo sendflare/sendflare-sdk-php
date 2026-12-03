@@ -11,6 +11,8 @@ class SendEmailReq
     public string $to;
     public string $subject;
     public string $body;
+    /** The plain text version of the message. */
+    public ?string $text = null;
     public array $cc;
     public array $bcc;
     /** @var SendAttachment[] */
@@ -35,7 +37,7 @@ class SendEmailReq
             'body' => $this->body,
             'cc' => $this->cc,
             'bcc' => $this->bcc,
-        ], $this->attachments ? ['attachments' => array_map(
+        ], $this->text !== null ? ['text' => $this->text] : [], $this->attachments ? ['attachments' => array_map(
             fn (SendAttachment $attachment): array => $attachment->toArray(),
             $this->attachments
         )] : []);
